@@ -399,17 +399,27 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
   #slide-1, #slide-2, #slide-3, #slide-5, #slide-6, #slide-11 {
     padding: 0 !important;
     overflow: hidden !important;
+    display: flex !important;
   }
-  #slide-1 > div, #slide-2 > div, #slide-3 > div,
-  #slide-5 > div, #slide-6 > div, #slide-11 > div:first-child {
+  /* Only the image-wrapper div (NOT absolutely positioned overlays) */
+  #slide-1 > div:not([style*="position:absolute"]),
+  #slide-2 > div:not([style*="position:absolute"]),
+  #slide-3 > div:not([style*="position:absolute"]),
+  #slide-5 > div:not([style*="position:absolute"]),
+  #slide-6 > div:not([style*="position:absolute"]),
+  #slide-11 > div:not([style*="position:absolute"]) {
     flex: 1 !important;
     width: 100% !important;
     height: 100% !important;
     min-height: 0 !important;
+    min-width: 0 !important;
   }
-  #slide-1 img, #slide-2 img, #slide-3 img,
-  #slide-5 img, #slide-6 img,
-  #slide-11 > div:first-child img {
+  #slide-1 > div:not([style*="position:absolute"]) img,
+  #slide-2 > div:not([style*="position:absolute"]) img,
+  #slide-3 > div:not([style*="position:absolute"]) img,
+  #slide-5 > div:not([style*="position:absolute"]) img,
+  #slide-6 > div:not([style*="position:absolute"]) img,
+  #slide-11 > div:not([style*="position:absolute"]) img {
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
@@ -417,40 +427,64 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
     max-height: 100% !important;
   }
 
-  /* ── QR overlays scale down on mobile ───────────── */
+  /* ── QR overlays: small, fixed-size, top-right corner ── */
   #slide-1 > div[style*="position:absolute"],
   #slide-11 > div[style*="position:absolute"] {
-    top: 12px !important;
-    right: 12px !important;
+    top: 10px !important;
+    right: 10px !important;
     bottom: auto !important;
-    padding: 8px 10px !important;
-    gap: 8px !important;
-    max-width: 200px !important;
-    border-radius: 10px !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 6px !important;
+    gap: 4px !important;
+    max-width: 80px !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+  }
+  #slide-1 > div[style*="position:absolute"] > div:first-child,
+  #slide-11 > div[style*="position:absolute"] > div:first-child {
+    padding: 2px !important;
   }
   #slide-1 > div[style*="position:absolute"] img,
   #slide-11 > div[style*="position:absolute"] img {
-    width: 56px !important;
-    height: 56px !important;
+    width: 64px !important;
+    height: 64px !important;
   }
-  #slide-1 > div[style*="position:absolute"] div[style*="font-size:14px"],
-  #slide-11 > div[style*="position:absolute"] div[style*="font-size:14px"] {
-    font-size: 11px !important;
+  #slide-1 > div[style*="position:absolute"] > div:last-child > div,
+  #slide-11 > div[style*="position:absolute"] > div:last-child > div {
+    font-size: 8px !important;
+    line-height: 1.15 !important;
   }
-  #slide-1 > div[style*="position:absolute"] div[style*="font-size:11px"],
-  #slide-11 > div[style*="position:absolute"] div[style*="font-size:11px"] {
-    font-size: 9px !important;
+  #slide-1 > div[style*="position:absolute"] > div:last-child > div:nth-child(2),
+  #slide-11 > div[style*="position:absolute"] > div:last-child > div:nth-child(2) {
+    display: none !important;
   }
-  #slide-1 > div[style*="position:absolute"] div[style*="font-size:9px"],
-  #slide-11 > div[style*="position:absolute"] div[style*="font-size:9px"] {
+  #slide-1 > div[style*="position:absolute"] > div:last-child > div:last-child,
+  #slide-11 > div[style*="position:absolute"] > div:last-child > div:last-child {
     font-size: 7px !important;
-    padding: 2px 6px !important;
+    padding: 1px 5px !important;
+    margin-top: 2px !important;
   }
-  /* Slide 11 QR: bottom on mobile */
-  #slide-11 > div[style*="position:absolute"] {
-    top: auto !important;
-    bottom: 70px !important;
+
+  /* ── Burger menu + nav buttons: dark colors for visibility ── */
+  .mbt {
+    background: rgba(26,31,46,.92) !important;
+    border: 1px solid rgba(247,245,240,.25) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3) !important;
   }
+  .mbt span {
+    background: var(--ow) !important;
+  }
+  .nav-bar { background: rgba(26,31,46,.92) !important; padding: 6px 10px !important; border-radius: 999px !important; box-shadow: 0 2px 12px rgba(0,0,0,.35) !important; }
+  .nb2 {
+    background: rgba(247,245,240,.12) !important;
+    border: 1px solid rgba(247,245,240,.25) !important;
+    color: var(--ow) !important;
+  }
+  .nc { color: var(--ow) !important; }
 }
 /* ── End mobile ──────────────────────────────────── */
 
