@@ -395,6 +395,23 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 
 }
 /* ── End mobile ──────────────────────────────────── */
+
+  .copyright {
+    position: fixed;
+    bottom: 8px;
+    right: 14px;
+    font-family: var(--fm);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(247,245,240,.32);
+    z-index: 90;
+    pointer-events: none;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+  }
+  @media (max-width: 768px) {
+    .copyright { font-size: 8px; bottom: 4px; right: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -986,6 +1003,8 @@ Boilerplate → Contact info
 </div>
 
 </div><!-- /deck -->
+
+<div class="copyright">© ANCHR AI Labs 2026</div>
 
 <script>
 let cur = 1;
