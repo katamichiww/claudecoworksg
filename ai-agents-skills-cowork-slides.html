@@ -408,16 +408,17 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
   <a onclick="goTo(2)">02 · Who is Wan Wei?</a>
   <a onclick="goTo(3)">03 · Three Ways to Use Claude</a>
   <a onclick="goTo(4)">04 · Claude Chat</a>
-  <a onclick="goTo(5)">05 · Claude Code</a>
-  <a onclick="goTo(6)">06 · Claude CoWork</a>
-  <a onclick="goTo(7)">07 · Chat vs CoWork vs Code</a>
-  <a onclick="goTo(8)">08 · What CoWork Unlocks</a>
-  <a onclick="goTo(9)">09 · Skills.md</a>
-  <a onclick="goTo(10)">10 · Anatomy of a Skill</a>
-  <a onclick="goTo(11)">11 · The PR Agent</a>
-  <a onclick="goTo(12)">12 · Live Demo</a>
-  <a onclick="goTo(13)">13 · More Things to Build</a>
-  <a onclick="goTo(14)">14 · Join the Community</a>
+  <a onclick="goTo(5)">05 · Chatbots vs AI Agents</a>
+  <a onclick="goTo(6)">06 · Claude Code</a>
+  <a onclick="goTo(7)">07 · Claude CoWork</a>
+  <a onclick="goTo(8)">08 · Chat vs CoWork vs Code</a>
+  <a onclick="goTo(9)">09 · What CoWork Unlocks</a>
+  <a onclick="goTo(10)">10 · Skills.md</a>
+  <a onclick="goTo(11)">11 · Anatomy of a Skill</a>
+  <a onclick="goTo(12)">12 · The PR Agent</a>
+  <a onclick="goTo(13)">13 · Live Demo</a>
+  <a onclick="goTo(14)">14 · More Things to Build</a>
+  <a onclick="goTo(15)">15 · Join the Community</a>
 </div>
 
 <div class="nav-bar">
@@ -570,8 +571,50 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
   </div>
 </div>
 
-<!-- ═══ 04 CLAUDE CODE ═══ -->
+<!-- ═══ 05 CHATBOTS VS AI AGENTS ═══ -->
 <div class="slide" id="slide-5">
+  <div class="ey">Context · Why This Matters</div>
+  <h1>How Chatbots and<br>AI Agents <em>Differ</em></h1>
+  <p class="lead" style="margin-bottom:16px;">Same technology underneath — completely different level of usefulness</p>
+  <div style="flex:1;display:flex;flex-direction:column;border:.5px solid var(--gb);border-radius:10px;overflow:hidden;">
+    <!-- header -->
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;background:var(--dn);flex-shrink:0;">
+      <div style="padding:13px 18px;font-family:var(--fm);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(247,245,240,.35);">Feature</div>
+      <div style="padding:13px 18px;font-family:var(--fm);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(247,245,240,.4);border-left:.5px solid var(--gb);">Standard Chatbot</div>
+      <div style="padding:13px 18px;font-family:var(--fm);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sf);border-left:.5px solid rgba(123,191,181,.3);background:rgba(123,191,181,.09);">Smart AI Agent ⚡</div>
+    </div>
+    <!-- rows -->
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;border-top:.5px solid var(--gb);flex:1;">
+      <div style="padding:14px 18px;font-size:15px;font-weight:800;color:var(--ow);border-right:.5px solid var(--gb);display:flex;align-items:center;">What it does</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.55);border-right:.5px solid var(--gb);display:flex;align-items:center;">Answers one question at a time</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.85);background:rgba(123,191,181,.04);display:flex;align-items:center;">Handles a whole list of tasks</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;border-top:.5px solid var(--gb);flex:1;">
+      <div style="padding:14px 18px;font-size:15px;font-weight:800;color:var(--ow);border-right:.5px solid var(--gb);display:flex;align-items:center;">Memory</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.55);border-right:.5px solid var(--gb);display:flex;align-items:center;">Forgets what you said before</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.85);background:rgba(123,191,181,.04);display:flex;align-items:center;">Remembers your preferences</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;border-top:.5px solid var(--gb);flex:1;">
+      <div style="padding:14px 18px;font-size:15px;font-weight:800;color:var(--ow);border-right:.5px solid var(--gb);display:flex;align-items:center;">Skills</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.55);border-right:.5px solid var(--gb);display:flex;align-items:center;">Just talks and gives info</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.85);background:rgba(123,191,181,.04);display:flex;align-items:center;">Can use apps and run programs</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;border-top:.5px solid var(--gb);flex:1;">
+      <div style="padding:14px 18px;font-size:15px;font-weight:800;color:var(--ow);border-right:.5px solid var(--gb);display:flex;align-items:center;">Results</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.55);border-right:.5px solid var(--gb);display:flex;align-items:center;">You have to do the work yourself</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.85);background:rgba(123,191,181,.04);display:flex;align-items:center;">It does the work for you</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr 1.15fr;border-top:.5px solid var(--gb);flex:1;">
+      <div style="padding:14px 18px;font-size:15px;font-weight:800;color:var(--ow);border-right:.5px solid var(--gb);display:flex;align-items:center;">Best Analogy</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.55);border-right:.5px solid var(--gb);display:flex;align-items:center;">A talking encyclopedia</div>
+      <div style="padding:14px 18px;font-size:15px;color:rgba(247,245,240,.85);background:rgba(123,191,181,.04);display:flex;align-items:center;">A personal digital assistant</div>
+    </div>
+  </div>
+  <div class="co" style="margin-top:14px;flex-shrink:0;"><strong>Claude CoWork is a Smart AI Agent</strong> — everything in that right column is exactly what it does for you. That's what today is about.</div>
+</div>
+
+<!-- ═══ 04 CLAUDE CODE ═══ -->
+<div class="slide" id="slide-6">
   <div class="ey">03 Claude Code</div>
   <h1>Claude <em>Code</em></h1>
   <p class="lead" style="margin-bottom:18px;">Full agentic control — for developers who live in the terminal</p>
@@ -611,7 +654,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 05 CLAUDE COWORK ═══ -->
-<div class="slide" id="slide-6">
+<div class="slide" id="slide-7">
   <div class="ey">02 Claude CoWork · Today's Focus</div>
   <h1>Claude <em>CoWork</em></h1>
   <p class="lead" style="margin-bottom:18px;">Your personal AI workspace — specialised, persistent, connected</p>
@@ -663,7 +706,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 06 COMPARE ═══ -->
-<div class="slide" id="slide-7">
+<div class="slide" id="slide-8">
   <div class="ey">Side-by-side</div>
   <h1>Chat vs <em>CoWork</em> vs Code</h1>
   <div class="g3" style="margin-top:14px;align-items:stretch;">
@@ -725,7 +768,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 07 WHAT COWORK UNLOCKS ═══ -->
-<div class="slide" id="slide-8">
+<div class="slide" id="slide-9">
   <div class="ey">02 Claude CoWork</div>
   <h1>What CoWork <em>Unlocks</em></h1>
   <p class="lead" style="margin-bottom:18px;">The gap between "Claude helped me" and "Claude works for me"</p>
@@ -760,7 +803,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 08 SKILLS.MD ═══ -->
-<div class="slide" id="slide-9">
+<div class="slide" id="slide-10">
   <div class="ey">03 Skills &amp; Memory · Core Concept</div>
   <h1><em>Skills.md</em></h1>
   <p class="lead" style="margin-bottom:18px;">Encode your expertise — so Claude does it your way, every time</p>
@@ -809,7 +852,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 09 ANATOMY OF A SKILL ═══ -->
-<div class="slide" id="slide-10">
+<div class="slide" id="slide-11">
   <div class="ey">03 Skills &amp; Memory</div>
   <h1>Anatomy of a <em>Skill</em></h1>
   <p class="lead" style="margin-bottom:14px;">A plain markdown file that gives Claude exactly the right instructions for a task</p>
@@ -858,7 +901,7 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
 </div>
 
 <!-- ═══ 11 PR AGENT ═══ -->
-<div class="slide" id="slide-11">
+<div class="slide" id="slide-12">
   <div class="ey">05 Skill Demo · Public Relations Agent</div>
   <h1>The <em>PR Agent</em></h1>
   <p class="lead" style="margin-bottom:14px;">A skill that handles public relations tasks in your brand voice — press releases, media pitches, crisis responses — consistently every time</p>
@@ -934,7 +977,7 @@ Boilerplate → Contact info
 </div>
 
 <!-- ═══ 12 LIVE DEMO ═══ -->
-<div class="slide" id="slide-12">
+<div class="slide" id="slide-13">
   <div class="ctr" style="flex:1;gap:20px;">
     <div class="ey" style="justify-content:center;">05 Skill Demo · Live</div>
     <div style="display:flex;align-items:center;gap:16px;justify-content:center;">
@@ -945,7 +988,7 @@ Boilerplate → Contact info
   </div>
 </div>
 <!-- ═══ 13 MORE TO BUILD ═══ -->
-<div class="slide" id="slide-13">
+<div class="slide" id="slide-14">
   <div class="ey">What's Possible</div>
   <h1>More Things to <em>Build</em></h1>
   <p class="lead" style="margin-bottom:16px;">The Public Relations AI Agent Skill is one pattern. The same structure works for any repeatable task with judgment.</p>
@@ -1001,7 +1044,7 @@ Boilerplate → Contact info
 </div>
 
 <!-- ═══ 14 JOIN COMMUNITY ═══ -->
-<div class="slide" id="slide-14">
+<div class="slide" id="slide-15">
   <div class="ctr" style="flex:1;gap:22px;">
     <div class="ey" style="justify-content:center;margin-bottom:0;">Join the Community</div>
     <h1 style="font-size:52px;max-width:820px;line-height:1.15;margin-bottom:0;">Join <em>Cowork SG</em><br>FREE WhatsApp Community</h1>
@@ -1023,7 +1066,7 @@ Boilerplate → Contact info
 
 <script>
 let cur = 1;
-const total = 14;
+const total = 15;
 
 function showSlide(n) {
   document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
