@@ -393,6 +393,64 @@ h3 { font-family:var(--fb); font-size:22px; font-weight:800; color:var(--ow); ma
   pre, code { white-space: pre-wrap !important; word-break: break-all !important; }
   img { max-width: 100% !important; }
 
+
+
+  /* ── Full-bleed image slides: remove padding, fill viewport ── */
+  #slide-1, #slide-2, #slide-3, #slide-5, #slide-6, #slide-11 {
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #slide-1 > div, #slide-2 > div, #slide-3 > div,
+  #slide-5 > div, #slide-6 > div, #slide-11 > div:first-child {
+    flex: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+  #slide-1 img, #slide-2 img, #slide-3 img,
+  #slide-5 img, #slide-6 img,
+  #slide-11 > div:first-child img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+
+  /* ── QR overlays scale down on mobile ───────────── */
+  #slide-1 > div[style*="position:absolute"],
+  #slide-11 > div[style*="position:absolute"] {
+    top: 12px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    max-width: 200px !important;
+    border-radius: 10px !important;
+  }
+  #slide-1 > div[style*="position:absolute"] img,
+  #slide-11 > div[style*="position:absolute"] img {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  #slide-1 > div[style*="position:absolute"] div[style*="font-size:14px"],
+  #slide-11 > div[style*="position:absolute"] div[style*="font-size:14px"] {
+    font-size: 11px !important;
+  }
+  #slide-1 > div[style*="position:absolute"] div[style*="font-size:11px"],
+  #slide-11 > div[style*="position:absolute"] div[style*="font-size:11px"] {
+    font-size: 9px !important;
+  }
+  #slide-1 > div[style*="position:absolute"] div[style*="font-size:9px"],
+  #slide-11 > div[style*="position:absolute"] div[style*="font-size:9px"] {
+    font-size: 7px !important;
+    padding: 2px 6px !important;
+  }
+  /* Slide 11 QR: bottom on mobile */
+  #slide-11 > div[style*="position:absolute"] {
+    top: auto !important;
+    bottom: 70px !important;
+  }
 }
 /* ── End mobile ──────────────────────────────────── */
 
