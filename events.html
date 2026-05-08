@@ -112,15 +112,36 @@
     }
     .event-row {
       display: flex;
-      gap: 1.25rem;
-      align-items: flex-start;
-      padding: 1.1rem 1.25rem;
+      gap: 1.1rem;
+      align-items: stretch;
+      padding: 0;
       background: white;
       border: 1.5px solid var(--border);
       border-radius: 10px;
+      overflow: hidden;
       transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
       text-decoration: none;
       color: inherit;
+    }
+    .event-thumb {
+      flex-shrink: 0;
+      width: 140px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .event-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .event-content {
+      flex: 1;
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 1rem 1.1rem 1rem 0;
+      min-width: 0;
     }
     .event-row:hover {
       border-color: var(--coral);
@@ -195,9 +216,11 @@
     @media (max-width: 720px) {
       .events-hero { padding: 3rem 1.25rem 2.5rem; }
       .events-body { padding: 2.5rem 1.25rem 4rem; }
-      .event-row { padding: 0.95rem 1rem; gap: 0.85rem; }
-      .event-row .num { width: 32px; height: 32px; font-size: 0.78rem; }
-      .event-row h3 { font-size: 0.97rem; }
+      .event-row { padding: 0; }
+      .event-thumb { width: 90px; }
+      .event-content { padding: 0.85rem 0.95rem 0.85rem 0; gap: 0.7rem; }
+      .event-row .num { width: 28px; height: 28px; font-size: 0.72rem; }
+      .event-row h3 { font-size: 0.95rem; }
       .upcoming-banner { padding: 1.5rem; }
     }
   </style>
@@ -257,21 +280,29 @@
       <div class="events-list">
 
         <a href="https://lu.ma/f6a2srev" target="_blank" rel="noopener" class="event-row">
-          <div class="num">01</div>
+          <div class="event-thumb"><img src="uploads/events/01-f6a2srev.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">01</div>
           <div class="body">
             <h3>Sabah–Singapore AI Kongsi Raya Connect 2026</h3>
             <p class="note">Free community connect bridging Sabah and Singapore AI practitioners.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/ignklb8h" target="_blank" rel="noopener" class="event-row">
-          <div class="num">02</div>
+          <div class="event-thumb"><img src="uploads/events/02-ignklb8h.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">02</div>
           <div class="body">
             <h3>AIGents of Change: Singapore's AI Showcase for Experienced Non-Technical Practitioners</h3>
             <p class="note">Free to attend. All are welcome. Hosted at Singapore Management University.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
       </div>
@@ -283,93 +314,133 @@
       <div class="events-list">
 
         <a href="https://luma.com/gk4gul0w" target="_blank" rel="noopener" class="event-row">
-          <div class="num">03</div>
+          <div class="event-thumb"><img src="uploads/events/03-gk4gul0w.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">03</div>
           <div class="body">
             <h3>The World's Most Chilled Hackathon</h3>
             <p class="note">Free, no prizes — pure vibing. Built around the joy of making, not winning.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/xix4umqg" target="_blank" rel="noopener" class="event-row">
-          <div class="num">04</div>
+          <div class="event-thumb"><img src="uploads/events/04-xix4umqg.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">04</div>
           <div class="body">
             <h3>Connect &amp; Create — Sarawak × Singapore Friendship AI Design Hackathon</h3>
             <p class="note">Free, supported by SGN/EDB. A cross-border AI design collaboration.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/4fe6g4f1" target="_blank" rel="noopener" class="event-row">
-          <div class="num">05</div>
+          <div class="event-thumb"><img src="uploads/events/05-4fe6g4f1.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">05</div>
           <div class="body">
             <h3>AIGents of Change: Redefining Leadership In The Age Of AI</h3>
             <p class="note">Free community panel on what leadership looks like when AI is on every team.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/f5efxnge" target="_blank" rel="noopener" class="event-row">
-          <div class="num">06</div>
+          <div class="event-thumb"><img src="uploads/events/06-f5efxnge.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">06</div>
           <div class="body">
             <h3>AIGents of Change: Authenticity, Image &amp; Storytelling In The Age Of AI</h3>
             <p class="note">AIGents series (free format) on creative voice in an AI-augmented world.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/2vwzqxpu" target="_blank" rel="noopener" class="event-row">
-          <div class="num">07</div>
+          <div class="event-thumb"><img src="uploads/events/07-2vwzqxpu.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">07</div>
           <div class="body">
             <h3>TikTok to Top-of-Mind: How to Get Free Leads &amp; Go Viral with AI</h3>
             <p class="note">Free community event for solo creators and small teams using AI for organic reach.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/y3ubnsze" target="_blank" rel="noopener" class="event-row">
-          <div class="num">08</div>
+          <div class="event-thumb"><img src="uploads/events/08-y3ubnsze.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">08</div>
           <div class="body">
             <h3>AIGents of Change — How AI is Redefining Careers &amp; Businesses</h3>
             <p class="note">AIGents series. Career and business reinvention conversations.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/vynb9gp5" target="_blank" rel="noopener" class="event-row">
-          <div class="num">09</div>
+          <div class="event-thumb"><img src="uploads/events/09-vynb9gp5.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">09</div>
           <div class="body">
             <h3>AIGents of Change #4: Media, Authorship &amp; AI</h3>
             <p class="note">AIGents series. Media practitioners on authorship in the AI era.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/b6nn50np" target="_blank" rel="noopener" class="event-row">
-          <div class="num">10</div>
+          <div class="event-thumb"><img src="uploads/events/10-b6nn50np.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">10</div>
           <div class="body">
             <h3>AIGents of Change #5: Find Your Superpower With AI</h3>
             <p class="note">AIGents series. Identifying personal strengths AI can amplify.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://lu.ma/useiusei" target="_blank" rel="noopener" class="event-row">
-          <div class="num">11</div>
+          <div class="event-thumb" style="display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:0.75rem;font-family:var(--mono,monospace);">No preview</div>
+          <div class="event-content">
+            <div class="num">11</div>
           <div class="body">
             <h3>AI as Your PMETs Are Winning at Work</h3>
             <p class="note">Free community event for Singapore PMETs reskilling with AI tools.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/3su1llba" target="_blank" rel="noopener" class="event-row">
-          <div class="num">12</div>
+          <div class="event-thumb"><img src="uploads/events/12-3su1llba.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">12</div>
           <div class="body">
             <h3>[AIGents of Change SG60] GenAI Innovation Star Awards 🇸🇬</h3>
             <p class="note">Free, supported by SGN/EDB. SG60 celebration of GenAI innovators.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
       </div>
@@ -381,39 +452,55 @@
       <div class="events-list">
 
         <a href="https://luma.com/AIDAlounge1" target="_blank" rel="noopener" class="event-row">
-          <div class="num">13</div>
+          <div class="event-thumb"><img src="uploads/events/13-AIDAlounge1-og.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">13</div>
           <div class="body">
             <h3>Friendship in the Digital Age: How AI is Changing the Game</h3>
             <p class="note">A conversation on relationships, presence, and AI mediation.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/obd4fl0y" target="_blank" rel="noopener" class="event-row">
-          <div class="num">14</div>
+          <div class="event-thumb"><img src="uploads/events/14-obd4fl0y.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">14</div>
           <div class="body">
             <h3>What The Fail: Love, Sex &amp; AI</h3>
             <p class="note">An honest conversation about intimacy and the role AI is starting to play.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/6fy0x04u" target="_blank" rel="noopener" class="event-row">
-          <div class="num">15</div>
+          <div class="event-thumb"><img src="uploads/events/15-6fy0x04u.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">15</div>
           <div class="body">
             <h3>International Women's Day AI Book Club 2025</h3>
             <p class="note">A women-led AI book club marking International Women's Day 2025.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
         <a href="https://luma.com/p695rfmi" target="_blank" rel="noopener" class="event-row">
-          <div class="num">16</div>
+          <div class="event-thumb"><img src="uploads/events/16-p695rfmi.jpg" alt="" loading="lazy" /></div>
+          <div class="event-content">
+            <div class="num">16</div>
           <div class="body">
             <h3>Inspiring Stories from Women in AI | IWD 2026</h3>
             <p class="note">A panel of women AI builders for International Women's Day 2026.</p>
           </div>
           <div class="arrow">↗</div>
+        
+          </div>
         </a>
 
       </div>
