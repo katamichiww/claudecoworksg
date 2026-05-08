@@ -112,18 +112,19 @@
       margin: 2.5rem 0;
     }
     .founder-avatar {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
+      width: 140px;
+      height: 140px;
+      border-radius: 16px;
       background: var(--navy);
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 1.8rem;
-      color: white;
-      font-weight: 700;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(26,30,52,0.12);
+    }
+    .founder-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .founder-info h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
     .founder-info .founder-title { font-size: 0.83rem; color: var(--coral); font-weight: 600; margin-bottom: 0.75rem; }
@@ -161,6 +162,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="index.html#blog">Resources</a></li>
         <li><a href="https://chat.whatsapp.com/FZXRkgwcwjA4EOaWIOBPGQ" target="_blank" rel="noopener" class="nav-cta">Join Free →</a></li>
       </ul>
@@ -221,7 +223,7 @@
 
     <h2>The founder</h2>
     <div class="founder-card">
-      <div class="founder-avatar">W</div>
+      <div class="founder-avatar"><img src="uploads/wanwei-chibi-skills.jpg" alt="Wan Wei Soh — Founder of Cowork SG" /></div>
       <div class="founder-info">
         <h3>Wan Wei Soh</h3>
         <p class="founder-title">Founder, Cowork SG · CEO, ANCHR AI Labs</p>
