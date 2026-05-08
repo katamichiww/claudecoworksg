@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Cowork SG" />
+  <meta name="robots" content="index, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Community Events — Cowork SG | Singapore AI Community</title>
+  <meta name="description" content="Every Cowork SG community event — past and upcoming — is free to attend. A running record of inclusive AI education events for non-technical professionals across Singapore and APAC." />
+  <meta name="keywords" content="free AI events Singapore, AI community Singapore, Cowork SG events, AIGents of Change, AI hackathon Singapore, AI for non-techies events, inclusive AI education" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://claudecowork.sg/events.html" />
+  <meta property="og:title" content="Free Community Events — Cowork SG" />
+  <meta property="og:description" content="Every Cowork SG community event is free to attend. A running record of inclusive AI education events for non-technical professionals." />
+  <meta property="og:image" content="https://claudecowork.sg/uploads/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://claudecowork.sg/events.html" />
+  <meta name="twitter:title" content="Free Community Events — Cowork SG" />
+  <meta name="twitter:description" content="Every Cowork SG community event is free to attend. A running record of inclusive AI education events for non-technical professionals." />
+  <meta name="twitter:image" content="https://claudecowork.sg/uploads/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Free Community Events — Cowork SG",
+    "url": "https://claudecowork.sg/events.html",
+    "description": "Every Cowork SG community event — past and upcoming — is free to attend. A running record of inclusive AI education events for non-technical professionals across Singapore and APAC.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cowork SG",
+      "url": "https://claudecowork.sg"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .events-hero {
+      background: var(--navy);
+      padding: 5rem 2rem 4.5rem;
+      color: white;
+    }
+    .events-hero-inner { max-width: 920px; margin: 0 auto; }
+    .events-hero .label { color: var(--coral); margin-bottom: 1.25rem; }
+    .events-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: white;
+      margin-bottom: 1.25rem;
+    }
+    .events-hero h1 em { font-style: italic; color: var(--orange); }
+    .events-hero p {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+    .events-hero .pledge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.55rem 1rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .events-hero .pledge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+    .events-body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 4rem 2rem 5rem;
+    }
+    .inclusivity-box {
+      background: var(--surface);
+      border-left: 4px solid var(--coral);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 3rem;
+    }
+    .inclusivity-box h2 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin: 0 0 0.5rem;
+    }
+    .inclusivity-box p {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--ink-2);
+      margin: 0;
+    }
+    .events-section-block { margin-bottom: 3.5rem; }
+    .events-section-block h2 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 0.5rem;
+    }
+    .events-section-block .section-sub {
+      font-size: 0.92rem;
+      color: var(--ink-3);
+      margin-bottom: 1.5rem;
+    }
+    .events-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .event-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.1rem 1.25rem;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .event-row:hover {
+      border-color: var(--coral);
+      box-shadow: 0 4px 18px rgba(232,97,74,0.08);
+      transform: translateY(-1px);
+    }
+    .event-row .num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink-3);
+      font-family: var(--mono, monospace);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .event-row .body { flex: 1; min-width: 0; }
+    .event-row h3 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 0.35rem;
+    }
+    .event-row .note {
+      font-size: 0.86rem;
+      color: var(--ink-3);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .event-row .arrow {
+      flex-shrink: 0;
+      align-self: center;
+      color: var(--ink-3);
+      font-size: 1.1rem;
+      transition: color 200ms ease, transform 200ms ease;
+    }
+    .event-row:hover .arrow {
+      color: var(--coral);
+      transform: translateX(3px);
+    }
+    .upcoming-banner {
+      background: linear-gradient(135deg, var(--coral) 0%, #d65a3f 100%);
+      color: white;
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 3rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .upcoming-banner .ub-text { flex: 1; min-width: 260px; }
+    .upcoming-banner h3 { font-family: var(--serif); font-size: 1.35rem; margin: 0 0 0.5rem; color: white; }
+    .upcoming-banner p { font-size: 0.95rem; line-height: 1.65; margin: 0; color: rgba(255,255,255,0.9); }
+    .upcoming-banner a {
+      display: inline-block;
+      background: white;
+      color: var(--coral);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 720px) {
+      .events-hero { padding: 3rem 1.25rem 2.5rem; }
+      .events-body { padding: 2.5rem 1.25rem 4rem; }
+      .event-row { padding: 0.95rem 1rem; gap: 0.85rem; }
+      .event-row .num { width: 32px; height: 32px; font-size: 0.78rem; }
+      .event-row h3 { font-size: 0.97rem; }
+      .upcoming-banner { padding: 1.5rem; }
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="uploads/cowork-sg-logo.png" alt="Cowork SG" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="https://chat.whatsapp.com/FZXRkgwcwjA4EOaWIOBPGQ" target="_blank" rel="noopener" class="nav-cta">Join Free →</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="events-hero">
+    <div class="events-hero-inner">
+      <p class="label label-coral">Community Events</p>
+      <h1>Every event, <em>free.</em><br />Every time.</h1>
+      <p>A running record of every Cowork SG community event — panels, hackathons, showcases, book clubs, AI Kongsi Raya connects. The format changes; the price never does.</p>
+      <div class="pledge"><span class="dot"></span> Committed to inclusivity in AI education</div>
+    </div>
+  </section>
+
+  <div class="events-body">
+
+    <div class="inclusivity-box">
+      <h2>Why every event stays free</h2>
+      <p>
+        AI is reshaping how everyone works — finance, HR, design, healthcare, the arts, the public sector — but most paid AI training is priced for budgets that non-technical professionals, students, parents, retirees, and people between jobs don't have. Cowork SG is committed to inclusivity in AI education: the events on this page have always been free to attend, will always be free to attend, and are open to anyone curious enough to show up. No qualifications, no prerequisites, no paywalls.
+      </p>
+    </div>
+
+    <div class="upcoming-banner">
+      <div class="ub-text">
+        <h3>Upcoming · The New AI Natives Edition</h3>
+        <p>Experienced non-technical professionals showcase AI agents they built using Claude Cowork in a single day. No coding required.</p>
+      </div>
+      <a href="https://lu.ma/e9qp5vsv" target="_blank" rel="noopener">Register on Luma →</a>
+    </div>
+
+    <div class="events-section-block">
+      <h2>2026 Events</h2>
+      <p class="section-sub">Free community events delivered this year.</p>
+      <div class="events-list">
+
+        <a href="https://lu.ma/f6a2srev" target="_blank" rel="noopener" class="event-row">
+          <div class="num">01</div>
+          <div class="body">
+            <h3>Sabah–Singapore AI Kongsi Raya Connect 2026</h3>
+            <p class="note">Free community connect bridging Sabah and Singapore AI practitioners.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/ignklb8h" target="_blank" rel="noopener" class="event-row">
+          <div class="num">02</div>
+          <div class="body">
+            <h3>AIGents of Change: Singapore's AI Showcase for Experienced Non-Technical Practitioners</h3>
+            <p class="note">Free to attend. All are welcome. Hosted at Singapore Management University.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="events-section-block">
+      <h2>2025 Events</h2>
+      <p class="section-sub">A year of free panels, hackathons, and AIGents of Change sessions.</p>
+      <div class="events-list">
+
+        <a href="https://luma.com/gk4gul0w" target="_blank" rel="noopener" class="event-row">
+          <div class="num">03</div>
+          <div class="body">
+            <h3>The World's Most Chilled Hackathon</h3>
+            <p class="note">Free, no prizes — pure vibing. Built around the joy of making, not winning.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/xix4umqg" target="_blank" rel="noopener" class="event-row">
+          <div class="num">04</div>
+          <div class="body">
+            <h3>Connect &amp; Create — Sarawak × Singapore Friendship AI Design Hackathon</h3>
+            <p class="note">Free, supported by SGN/EDB. A cross-border AI design collaboration.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/4fe6g4f1" target="_blank" rel="noopener" class="event-row">
+          <div class="num">05</div>
+          <div class="body">
+            <h3>AIGents of Change: Redefining Leadership In The Age Of AI</h3>
+            <p class="note">Free community panel on what leadership looks like when AI is on every team.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/f5efxnge" target="_blank" rel="noopener" class="event-row">
+          <div class="num">06</div>
+          <div class="body">
+            <h3>AIGents of Change: Authenticity, Image &amp; Storytelling In The Age Of AI</h3>
+            <p class="note">AIGents series (free format) on creative voice in an AI-augmented world.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/2vwzqxpu" target="_blank" rel="noopener" class="event-row">
+          <div class="num">07</div>
+          <div class="body">
+            <h3>TikTok to Top-of-Mind: How to Get Free Leads &amp; Go Viral with AI</h3>
+            <p class="note">Free community event for solo creators and small teams using AI for organic reach.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/y3ubnsze" target="_blank" rel="noopener" class="event-row">
+          <div class="num">08</div>
+          <div class="body">
+            <h3>AIGents of Change — How AI is Redefining Careers &amp; Businesses</h3>
+            <p class="note">AIGents series. Career and business reinvention conversations.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/vynb9gp5" target="_blank" rel="noopener" class="event-row">
+          <div class="num">09</div>
+          <div class="body">
+            <h3>AIGents of Change #4: Media, Authorship &amp; AI</h3>
+            <p class="note">AIGents series. Media practitioners on authorship in the AI era.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/b6nn50np" target="_blank" rel="noopener" class="event-row">
+          <div class="num">10</div>
+          <div class="body">
+            <h3>AIGents of Change #5: Find Your Superpower With AI</h3>
+            <p class="note">AIGents series. Identifying personal strengths AI can amplify.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://lu.ma/useiusei" target="_blank" rel="noopener" class="event-row">
+          <div class="num">11</div>
+          <div class="body">
+            <h3>AI as Your PMETs Are Winning at Work</h3>
+            <p class="note">Free community event for Singapore PMETs reskilling with AI tools.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/3su1llba" target="_blank" rel="noopener" class="event-row">
+          <div class="num">12</div>
+          <div class="body">
+            <h3>[AIGents of Change SG60] GenAI Innovation Star Awards 🇸🇬</h3>
+            <p class="note">Free, supported by SGN/EDB. SG60 celebration of GenAI innovators.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="events-section-block">
+      <h2>Earlier Community Events</h2>
+      <p class="section-sub">The early days of the Cowork SG community.</p>
+      <div class="events-list">
+
+        <a href="https://luma.com/AIDAlounge1" target="_blank" rel="noopener" class="event-row">
+          <div class="num">13</div>
+          <div class="body">
+            <h3>Friendship in the Digital Age: How AI is Changing the Game</h3>
+            <p class="note">A conversation on relationships, presence, and AI mediation.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/obd4fl0y" target="_blank" rel="noopener" class="event-row">
+          <div class="num">14</div>
+          <div class="body">
+            <h3>What The Fail: Love, Sex &amp; AI</h3>
+            <p class="note">An honest conversation about intimacy and the role AI is starting to play.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/6fy0x04u" target="_blank" rel="noopener" class="event-row">
+          <div class="num">15</div>
+          <div class="body">
+            <h3>International Women's Day AI Book Club 2025</h3>
+            <p class="note">A women-led AI book club marking International Women's Day 2025.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a href="https://luma.com/p695rfmi" target="_blank" rel="noopener" class="event-row">
+          <div class="num">16</div>
+          <div class="body">
+            <h3>Inspiring Stories from Women in AI | IWD 2026</h3>
+            <p class="note">A panel of women AI builders for International Women's Day 2026.</p>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="upcoming-banner" style="margin-top:1rem;">
+      <div class="ub-text">
+        <h3>Want to be notified about the next free event?</h3>
+        <p>Join the Cowork SG WhatsApp community. New events are posted there first — and the group is, of course, free.</p>
+      </div>
+      <a href="https://chat.whatsapp.com/FZXRkgwcwjA4EOaWIOBPGQ" target="_blank" rel="noopener">Join WhatsApp →</a>
+    </div>
+
+  </div>
+
+  <footer style="background:var(--navy);color:rgba(255,255,255,0.6);padding:3rem 2rem;text-align:center;font-size:0.88rem;">
+    <p>© ANCHR AI Labs 2026 · Cowork SG · <a href="/blog" style="color:var(--coral);">Blog</a> · <a href="about.html" style="color:var(--coral);">About</a> · <a href="events.html" style="color:var(--coral);">Events</a></p>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>
