@@ -43,6 +43,6 @@ The site is tool-agnostic and not affiliated with Anthropic. All content is free
 ## Contact & Community
 
 - Website: https://claudecowork.sg
-- Community: Free WhatsApp group at https://chat.whatsapp.com/FZXRkgwcwjA4EOaWIOBPGQ
+- Community: Free WhatsApp group at https://claudecowork.sg/join
 - Location: Singapore
 - Author: Wan Wei Soh

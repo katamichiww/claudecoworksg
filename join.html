@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Wan Wei Soh" />
+  <meta name="robots" content="index, follow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Cowork SG — Free AI Community Quiz</title>
+  <meta name="description" content="Join Cowork SG, Singapore's practical AI community for founders, marketers, consultants, and non-technical professionals building useful AI workflows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://claudecowork.sg/join" />
+  <meta property="og:title" content="Join Cowork SG — Build AI Agents That Work For You" />
+  <meta property="og:description" content="Take the 2-minute Cowork SG quiz and join Singapore's practical AI-native community for non-technical professionals." />
+  <meta property="og:image" content="https://claudecowork.sg/uploads/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Join Cowork SG — Free AI Community Quiz" />
+  <meta name="twitter:description" content="Build practical AI workflows and agents with Singapore's growing AI-native community. No code required." />
+  <meta name="twitter:image" content="https://claudecowork.sg/uploads/og-image.png" />
+  <link rel="canonical" href="https://claudecowork.sg/join" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <style>
+    body {
+      background:
+        linear-gradient(135deg, rgba(27,43,75,0.96), rgba(21,31,54,0.94)),
+        url('uploads/community-event-group.jpg') center/cover fixed;
+      color: white;
+      min-height: 100vh;
+    }
+    .site-nav {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+    }
+    .join-shell {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      align-items: center;
+      padding: 3rem 2rem;
+    }
+    .join-card {
+      width: min(100%, 920px);
+      margin: 0 auto;
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(5,12,28,0.28);
+      overflow: hidden;
+    }
+    .quiz-progress {
+      height: 8px;
+      background: var(--surface-2);
+    }
+    .quiz-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--coral), var(--orange));
+      transition: width 240ms ease;
+    }
+    .join-content {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 0;
+      min-height: 620px;
+    }
+    .join-intro {
+      padding: 3.2rem;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .join-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+    .join-intro h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.35rem;
+    }
+    .join-intro h1 span { color: var(--orange); }
+    .join-intro p {
+      color: rgba(255,255,255,0.76);
+      font-size: 1rem;
+      line-height: 1.78;
+      max-width: 560px;
+      margin-bottom: 1.4rem;
+    }
+    .join-benefits {
+      display: grid;
+      gap: 0.72rem;
+      list-style: none;
+      margin: 0 0 1.7rem;
+      padding: 0;
+    }
+    .join-benefits li {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.94rem;
+      line-height: 1.48;
+    }
+    .join-note {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: white;
+      margin: 0;
+    }
+    .quiz-panel {
+      padding: 3.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: white;
+    }
+    .step-label {
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+    .quiz-step h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+    }
+    .quiz-step p {
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 1.4rem;
+    }
+    .field {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.05rem;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .field:focus {
+      outline: none;
+      background: white;
+      border-color: var(--coral);
+      box-shadow: 0 0 0 4px rgba(232,97,74,0.12);
+    }
+    textarea.field {
+      min-height: 168px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .choice-grid {
+      display: grid;
+      gap: 0.72rem;
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.92rem 1rem;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .choice:hover {
+      border-color: rgba(232,97,74,0.45);
+      background: white;
+      transform: translateY(-1px);
+    }
+    .choice input {
+      accent-color: var(--coral);
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+    .choice.selected {
+      border-color: var(--coral);
+      background: rgba(232,97,74,0.08);
+    }
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .quiz-actions .btn {
+      min-height: 46px;
+      justify-content: center;
+    }
+    .back-btn {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .back-btn:hover {
+      color: var(--navy);
+      border-color: var(--navy);
+      transform: translateY(-1px);
+    }
+    .error {
+      min-height: 1.4rem;
+      margin-top: 1rem;
+      color: var(--coral-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .error.success {
+      color: #2E7D6E;
+    }
+    .btn[disabled] {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .small-note {
+      color: var(--ink-3);
+      font-size: 0.86rem;
+      margin-top: 0.8rem;
+    }
+    .final-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      margin-top: 1rem;
+    }
+    .final-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      padding: 0;
+      margin: 0;
+    }
+    .final-card li {
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .join-shell { padding: 2rem 1rem; align-items: start; }
+      .join-content { grid-template-columns: 1fr; min-height: auto; }
+      .join-intro, .quiz-panel { padding: 2.25rem; }
+      .join-intro { min-height: auto; }
+    }
+    @media (max-width: 640px) {
+      .join-shell { padding: 1rem; }
+      .join-card { border-radius: 6px; }
+      .join-intro, .quiz-panel { padding: 1.5rem; }
+      .quiz-actions { flex-direction: column-reverse; align-items: stretch; }
+      .quiz-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="uploads/cowork-sg-logo.png" alt="Cowork SG" />
+    </a>
+    <button class="nav-mobile-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">AI community events</a></li>
+      <li><a href="/blog">Resources</a></li>
+      <li><a href="index.html#showcase">Showcase</a></li>
+      <li><a href="join.html" class="nav-cta active">Join Free</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="join-shell">
+  <section class="join-card" aria-label="Cowork SG community quiz">
+    <div class="quiz-progress" aria-hidden="true">
+      <div class="quiz-progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="join-content">
+      <div class="join-intro">
+        <div class="join-kicker">Cowork Singapore 🇸🇬</div>
+        <h1>Build AI Agents That Work For You<br /><span>No Code Required.</span></h1>
+        <p>Join Singapore's practical Cowork community for founders, marketers, consultants, and non-technical professionals who want to turn AI into real business and career leverage.</p>
+        <ul class="join-benefits">
+          <li>✅ Online and in-person learning sessions</li>
+          <li>✅ Build practical AI workflows and agents</li>
+          <li>✅ Connect with Singapore's growing AI-native community</li>
+          <li>✅ Get first access to tools, events, templates, and opportunities</li>
+        </ul>
+        <p class="join-note">For people who want to stop playing with AI — and start building with it.</p>
+      </div>
+
+      <form class="quiz-panel" id="joinQuiz" novalidate>
+        <div class="quiz-step active" data-step="0">
+          <div class="step-label">Start here</div>
+          <h2>Join Now — It's Free →</h2>
+          <p>Answer a few quick questions so we can understand who is joining and what kind of sessions, tools, and opportunities would help you most.</p>
+          <button type="button" class="btn btn-coral" data-next>Join Now — It's Free →</button>
+          <div class="small-note">Takes 2 mins · 100% free</div>
+        </div>
+
+        <div class="quiz-step" data-step="1">
+          <div class="step-label">Question 1 of 8</div>
+          <h2>What's your name?</h2>
+          <input class="field" type="text" name="name" autocomplete="name" placeholder="Your name" required />
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <div class="step-label">Question 2 of 8</div>
+          <h2>What's your email address?</h2>
+          <input class="field" type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <div class="step-label">Question 3 of 8</div>
+          <h2>What's your WhatsApp number?</h2>
+          <input class="field" type="tel" name="whatsapp" autocomplete="tel" placeholder="+65 8123 4567" required />
+        </div>
+
+        <div class="quiz-step" data-step="4">
+          <div class="step-label">Question 4 of 8</div>
+          <h2>What's your role?</h2>
+          <div class="choice-grid" data-choice-group>
+            <label class="choice"><input type="radio" name="role" value="Student" required /> Student</label>
+            <label class="choice"><input type="radio" name="role" value="Business Owner" /> Business Owner</label>
+            <label class="choice"><input type="radio" name="role" value="Employee / Office Worker" /> Employee / Office Worker</label>
+            <label class="choice"><input type="radio" name="role" value="Developer" /> Developer</label>
+            <label class="choice"><input type="radio" name="role" value="Freelancer" /> Freelancer</label>
+            <label class="choice"><input type="radio" name="role" value="Content Creator" /> Content Creator</label>
+            <label class="choice"><input type="radio" name="role" value="Marketing Agency" /> Marketing Agency</label>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="5">
+          <div class="step-label">Question 5 of 8</div>
+          <h2>How big is your team?</h2>
+          <div class="choice-grid" data-choice-group>
+            <label class="choice"><input type="radio" name="team_size" value="Solo (just me)" required /> Solo (just me)</label>
+            <label class="choice"><input type="radio" name="team_size" value="1-5" /> 1–5</label>
+            <label class="choice"><input type="radio" name="team_size" value="5-10" /> 5–10</label>
+            <label class="choice"><input type="radio" name="team_size" value="10-30" /> 10–30</label>
+            <label class="choice"><input type="radio" name="team_size" value="30-100" /> 30–100</label>
+            <label class="choice"><input type="radio" name="team_size" value="100+" /> 100+</label>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="6">
+          <div class="step-label">Question 6 of 8</div>
+          <h2>What do you feel AI can help you with, but haven't explored yet?</h2>
+          <p>Pick up to 3</p>
+          <div class="choice-grid" data-choice-group data-max="3">
+            <label class="choice"><input type="checkbox" name="ai_help" value="Grow a following on social media" /> Grow a following on social media</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Get more B2B clients" /> Get more B2B clients (businesses, agencies, corporate)</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Get more B2C customers" /> Get more B2C customers (consumers, retail, direct-to-public)</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Invoicing, Payment & Receipts" /> Invoicing, Payment &amp; Receipts</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Streamline team KPI" /> Streamline team KPI</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Automate repetitive tasks & operations" /> Automate repetitive tasks &amp; operations</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Cost savings" /> Cost savings</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Dashboard cashflow & operations overview" /> Dashboard cashflow &amp; operations overview</label>
+            <label class="choice"><input type="checkbox" name="ai_help" value="Others" /> Others</label>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="7">
+          <div class="step-label">Question 7 of 8</div>
+          <h2>What is your biggest pain point in your life or business right now?</h2>
+          <p>Tell us what's been on your mind...</p>
+          <textarea class="field" name="pain_point" placeholder="Share as much or as little as you like." required></textarea>
+        </div>
+
+        <div class="quiz-step" data-step="8">
+          <div class="step-label">Question 8 of 8</div>
+          <h2>What value can you bring to the Cowork SG community?</h2>
+          <p>Select all that apply</p>
+          <div class="choice-grid" data-choice-group>
+            <label class="choice"><input type="checkbox" name="community_value" value="Connections with top people" /> Connections with top people</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Industry knowledge" /> Industry knowledge</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Venue" /> Venue</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Sponsors" /> Sponsors</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Volunteer time" /> Volunteer time</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Content creation" /> Content creation</label>
+            <label class="choice"><input type="checkbox" name="community_value" value="Event facilitator" /> Event facilitator</label>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="9">
+          <div class="step-label">You're in</div>
+          <h2>Thanks for sharing. Join the WhatsApp community here.</h2>
+          <p>Open the invite below to join the free Cowork SG WhatsApp community.</p>
+          <a class="btn btn-coral" href="https://chat.whatsapp.com/LZnl0ip21mn65mBbxYdeZk?mode=gi_t" target="_blank" rel="noopener">Join Cowork SG on WhatsApp →</a>
+          <div class="final-card">
+            <ul>
+              <li>✅ Free community access</li>
+              <li>✅ Practical AI workflows and events</li>
+              <li>✅ Singapore-based AI-native network</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quiz-actions" id="quizActions" hidden>
+          <button type="button" class="btn back-btn" data-back>Back</button>
+          <button type="button" class="btn btn-coral" data-next>Next →</button>
+        </div>
+        <div class="error" id="errorMessage" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="nav.js"></script>
+<script>
+  const form = document.getElementById('joinQuiz');
+  const steps = Array.from(document.querySelectorAll('.quiz-step'));
+  const progressBar = document.getElementById('progressBar');
+  const actions = document.getElementById('quizActions');
+  const errorMessage = document.getElementById('errorMessage');
+  const backButtons = document.querySelectorAll('[data-back]');
+  const nextButtons = document.querySelectorAll('[data-next]');
+  const webhookUrl = 'https://script.google.com/macros/s/AKfycby_nNSzE7JB5nBF6ZvzzAbMzhmeN_8uq75avv2tUNcZl_6dnIjR20JWdCU0ESMJZHbB/exec';
+  let currentStep = 0;
+  let isSubmitting = false;
+
+  function updateChoices() {
+    document.querySelectorAll('.choice').forEach(choice => {
+      const input = choice.querySelector('input');
+      choice.classList.toggle('selected', Boolean(input && input.checked));
+    });
+  }
+
+  function showStep(index) {
+    currentStep = Math.max(0, Math.min(index, steps.length - 1));
+    steps.forEach(step => step.classList.toggle('active', Number(step.dataset.step) === currentStep));
+    progressBar.style.width = `${(currentStep / (steps.length - 1)) * 100}%`;
+    actions.hidden = currentStep === 0 || currentStep === steps.length - 1;
+    const next = actions.querySelector('[data-next]');
+    if (next) next.textContent = currentStep === steps.length - 2 ? 'Finish →' : 'Next →';
+    if (next) next.disabled = false;
+    errorMessage.textContent = '';
+    errorMessage.classList.remove('success');
+    updateChoices();
+  }
+
+  function collectAnswers() {
+    const formData = new FormData(form);
+    return {
+      name: String(formData.get('name') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      whatsapp: String(formData.get('whatsapp') || '').trim(),
+      role: String(formData.get('role') || '').trim(),
+      team_size: String(formData.get('team_size') || '').trim(),
+      ai_help: formData.getAll('ai_help'),
+      pain_point: String(formData.get('pain_point') || '').trim(),
+      community_value: formData.getAll('community_value'),
+      source: 'claudecowork.sg/join',
+      submitted_at: new Date().toISOString()
+    };
+  }
+
+  async function submitAnswers() {
+    const payload = collectAnswers();
+    await fetch(webhookUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  function activeStepElement() {
+    return steps.find(step => Number(step.dataset.step) === currentStep);
+  }
+
+  function validateStep() {
+    const step = activeStepElement();
+    const requiredField = step.querySelector('[required]');
+
+    if (requiredField && requiredField.type !== 'radio' && !requiredField.value.trim()) {
+      errorMessage.textContent = 'Please answer this before continuing.';
+      requiredField.focus();
+      return false;
+    }
+
+    if (requiredField && requiredField.type === 'email' && !requiredField.checkValidity()) {
+      errorMessage.textContent = 'Please enter a valid email address.';
+      requiredField.focus();
+      return false;
+    }
+
+    const requiredRadio = step.querySelector('input[type="radio"][required]');
+    if (requiredRadio && !step.querySelector(`input[name="${requiredRadio.name}"]:checked`)) {
+      errorMessage.textContent = 'Please choose one option before continuing.';
+      return false;
+    }
+
+    if (currentStep === 6 && step.querySelectorAll('input[type="checkbox"]:checked').length === 0) {
+      errorMessage.textContent = 'Please pick at least one option.';
+      return false;
+    }
+
+    if (currentStep === 8 && step.querySelectorAll('input[type="checkbox"]:checked').length === 0) {
+      errorMessage.textContent = 'Please select at least one way you can contribute.';
+      return false;
+    }
+
+    return true;
+  }
+
+  nextButtons.forEach(button => {
+    button.addEventListener('click', async () => {
+      if (isSubmitting) return;
+      if (!validateStep()) return;
+      if (currentStep === steps.length - 2) {
+        isSubmitting = true;
+        button.disabled = true;
+        button.textContent = 'Submitting...';
+        errorMessage.textContent = 'Sending your answers...';
+        errorMessage.classList.add('success');
+
+        try {
+          await submitAnswers();
+        } catch (error) {
+          isSubmitting = false;
+          button.disabled = false;
+          button.textContent = 'Finish →';
+          errorMessage.classList.remove('success');
+          errorMessage.textContent = 'Something went wrong sending your answers. Please check your connection and try again.';
+          return;
+        }
+
+        isSubmitting = false;
+      }
+      showStep(currentStep + 1);
+    });
+  });
+
+  backButtons.forEach(button => {
+    button.addEventListener('click', () => showStep(currentStep - 1));
+  });
+
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('change', () => {
+      const group = input.closest('[data-choice-group]');
+      if (group && group.dataset.max) {
+        const selected = group.querySelectorAll('input[type="checkbox"]:checked');
+        if (selected.length > Number(group.dataset.max)) {
+          input.checked = false;
+          errorMessage.textContent = `Pick up to ${group.dataset.max} options.`;
+        } else {
+          errorMessage.textContent = '';
+        }
+      }
+      updateChoices();
+    });
+  });
+
+  showStep(0);
+</script>
+</body>
+</html>
