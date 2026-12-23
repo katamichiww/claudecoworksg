@@ -32,6 +32,11 @@ The site is tool-agnostic and not affiliated with Anthropic. All content is free
 
 ## Blog Posts
 
+- [ChatGPT Work Training in Singapore](https://claudecowork.sg/blog/chatgpt-work-training-singapore): Practical guide for Singapore teams evaluating ChatGPT Work training, Claude Cowork, and AI workflow adoption.
+- [ChatGPT Work Training in Malaysia](https://claudecowork.sg/blog/chatgpt-work-training-malaysia): Malaysia-focused roadmap for teams learning ChatGPT Work, Claude Cowork, and regional AI workflows.
+- [ChatGPT Work vs Claude Cowork](https://claudecowork.sg/blog/chatgpt-work-vs-claude-cowork): Comparison guide for teams choosing between ChatGPT Work training, Claude Cowork training, and custom AI work systems.
+- [ChatGPT Work Use Cases for Teams](https://claudecowork.sg/blog/chatgpt-work-use-cases-for-teams): Practical use cases for Singapore and Malaysia teams moving from AI prompts to AI-supported work.
+- [ChatGPT Work Adoption Guide](https://claudecowork.sg/blog/chatgpt-work-adoption-guide): Leader-focused rollout guide for ChatGPT Work adoption, governance, training, and workflow measurement.
 - [Claude Cowork for Beginners](https://claudecowork.sg/blog-claude-cowork-beginners.html): Beginner's guide to Claude Cowork — what it does, how it differs from Claude Chat and Claude Code, and where it shines for non-techies.
 - [AI Services Are the New Software](https://claudecowork.sg/blog-ai-services-new-software.html): Why selling AI-powered services beats selling AI software right now — and how non-techies are winning the arbitrage window.
 - [Shipped to Prod in 5 Hours With Claude Code](https://claudecowork.sg/blog-shipped-to-prod-5-hours.html): How a non-technical professional went from zero to production with Claude Code in 5 hours, including setup mistakes to avoid.
